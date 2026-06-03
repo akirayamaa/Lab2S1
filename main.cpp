@@ -1,11 +1,11 @@
 #include <iostream>
 #include <string>
-#include <cstdlib>
+#include <cstdlib> //библиотека для работы с функциями си
 #include <ctime>
 #include <algorithm>
-#include <cctype>
-#include <chrono>
-#include <thread>
+#include <cctype> //для проверки типов отдельных символов (условно говоря для классификации чаров (к примеру isAlfa))
+#include <chrono> //для работы с таймером (цифровая штука, ctime старая либа)
+#include <thread> //использую для таймера, но ваще говоря библиотека для работы с потоками (когда нужно одной проге запуститься на нескольких цпу)
 
 using namespace std;
 
@@ -17,10 +17,10 @@ int readInt(string text, int minValue, int maxValue) {
         cin >> number;
 
         if (cin.fail()) {
-            cin.clear();
-            cin.ignore(10000, '\n');
-            cout << "Ошибка. Нужно ввести число.\n";
-        } else if (number < minValue || number > maxValue) {
+            cin.clear(); // сбрасываю флаги ошибки (состояние ошибки)
+            cin.ignore(10000, '\n'); // это как раз очищает буфер ввода
+            cout << "Ошибка. Нужно ввести число.\n"; 
+        } else if (number < minValue || number > maxValue) { //если прошлая штука не сработала то проверяю число на вхождение в интервал 
             cout << "Ошибка. Число должно быть от " << minValue << " до " << maxValue << ".\n";
         } else {
             cin.ignore(10000, '\n');
@@ -29,10 +29,10 @@ int readInt(string text, int minValue, int maxValue) {
     }
 }
 
-double readDouble(string text, double minValue, double maxValue) {
+double readDouble(string text, double minValue, double maxValue) { //дабл это для дробных чисел 
     double number;
 
-    while (true) {
+    while (true) { //бесконечный цикл если что 
         cout << text;
         cin >> number;
 
@@ -49,7 +49,7 @@ double readDouble(string text, double minValue, double maxValue) {
     }
 }
 
-char readAnswer(string text) {
+char readAnswer(string text) { //чар означает только один символ ровно 
     char answer;
 
     while (true) {
@@ -66,15 +66,15 @@ char readAnswer(string text) {
         cout << "Введите y или n.\n";
     }
 }
-
-void passwordGenerator();
+//условно говорю омпилятору, что бы он знал, что такие функции существуют, что бы их вызывать их до того, как определил
+void passwordGenerator(); //войд буквально значит ничего (обьект типа nan)
 void numberConverter();
 void atmSimulator();
 void rockPaperScissors();
 void textAnalyzer();
 void timerTask();
 
-void repeatMenu(void (*task)()) {
+void repeatMenu(void (*task)()) { //звездочка таск тут это указатель (ссылка), войд слева это то что возвращает функция(тип) которую я принимаю на вход, а справа скобки это аргумент, но аргумент тут не нужен
     cout << "\nЗадача завершена.\n";
     cout << "1. Выполнить задачу еще раз\n";
     cout << "2. Вернуться в главное меню\n";
@@ -82,7 +82,7 @@ void repeatMenu(void (*task)()) {
     int choice = readInt("Выберите действие: ", 1, 2);
 
     if (choice == 1) {
-        task();
+        task(); // выполняю задачу заново
     }
 }
 
@@ -99,7 +99,7 @@ void passwordGenerator() {
     string symbols = "";
 
     if (digitsAnswer == 'y') {
-        symbols += "0123456789";
+        symbols += "0123456789"; //+= это тип к себе добавить
     }
 
     if (bigLettersAnswer == 'y') {
@@ -125,9 +125,9 @@ void passwordGenerator() {
     while (again == 'y') {
         string password = "";
 
-        for (int i = 0; i < length; i++) {
-            int index = rand() % symbols.length();
-            password += symbols[index];
+        for (int i = 0; i < length; i++) { //первое значение это обьявление переменной, второе это условие продолжение цикла, третье это шаг (тут к примеру увелечение на один)
+            int index = rand() % symbols.length(); // беру рандомное число от 0 до n где n это число доступных символов
+            password += symbols[index]; // добавляю в пароль один случайный символ
         }
 
         cout << "\nВаш пароль: " << password << "\n";
@@ -165,21 +165,21 @@ void passwordGenerator() {
 }
 
 int symbolToNumber(char symbol) {
-    symbol = toupper(symbol);
+    symbol = toupper(symbol); //библиотечная штука из cctype 
 
-    if (symbol >= '0' && symbol <= '9') {
-        return symbol - '0';
+    if (symbol >= '0' && symbol <= '9') { //чар под копотом хранится как номер символа и на этих номерах можно делать арифмитические операции, если к примеру из символа 9 вычесть символ 0 то получится интовая девятка
+        return symbol - '0'; //так что по сути я тут преобразую чар в инт
     }
 
-    if (symbol >= 'A' && symbol <= 'F') {
+    if (symbol >= 'A' && symbol <= 'F') { //этот случай делает для от A do F
         return symbol - 'A' + 10;
     }
 
-    return -1;
+    return -1; 
 }
 
-char numberToSymbol(int number) {
-    if (number >= 0 && number <= 9) {
+char numberToSymbol(int number) {  //то же самое но наоборот
+    if (number >= 0 && number <= 9) { 
         return '0' + number;
     }
 
@@ -188,7 +188,7 @@ char numberToSymbol(int number) {
 
 bool isCorrectNumber(string number, int base) {
     for (int i = 0; i < number.length(); i++) {
-        int digit = symbolToNumber(number[i]);
+        int digit = symbolToNumber(number[i]); //беру один символ по номеру в строке то есть диджит у меня это символ от строки намбер на итой позиции 
 
         if (digit < 0 || digit >= base) {
             return false;
@@ -198,7 +198,7 @@ bool isCorrectNumber(string number, int base) {
     return true;
 }
 
-long long toDecimal(string number, int base) {
+long long toDecimal(string number, int base) { //лонг лонг это тип данных который обозначает большой инт (по дефолту он 32 бит, а тут 64)
     long long result = 0;
 
     for (int i = 0; i < number.length(); i++) {
@@ -208,15 +208,15 @@ long long toDecimal(string number, int base) {
 
     return result;
 }
-
-string fromDecimal(long long number, int base) {
+//берет интовую чиселку и перевводит ее в систему счисления base
+string fromDecimal(long long number, int base) { 
     if (number == 0) {
         return "0";
     }
 
     string result = "";
 
-    while (number > 0) {
+    while (number > 0) { //пока число больше нуля берем остаток от деления на бейз (правая цифра числа), превращаю в символ функции намбер ту симбл, дальше добавляю символ в результат и потом 
         int digit = number % base;
         result += numberToSymbol(digit);
         number = number / base;
@@ -278,7 +278,7 @@ void atmSimulator() {
         } else if (choice == 2) {
             operations++;
 
-            double money = readDouble("Введите сумму снятия: ", 1, 5000);
+            double money = readDouble("Введите сумму снятия: ", 1, 5000); //считываю сумму снятия
 
             if (money > balance) {
                 cout << "Недостаточно средств.\n";
@@ -322,10 +322,10 @@ string moveName(int move) {
 
     return "бумага";
 }
-
+//ход компутера с учетом сложности 
 int computerMove(int userMove, int difficulty) {
     if (difficulty == 1) {
-        return rand() % 3 + 1;
+        return rand() % 3 + 1; //делаю раномный ход
     }
 
     if (difficulty == 2) {
@@ -410,7 +410,7 @@ void textAnalyzer() {
     string text;
 
     cout << "Введите текст до 1000 символов:\n";
-    getline(cin, text);
+    getline(cin, text); //считываю всю строку целиком 
 
     while (text.length() > 1000) {
         cout << "Слишком длинный текст. Введите заново:\n";
@@ -426,7 +426,7 @@ void textAnalyzer() {
     string longestWord = "";
     string shortestWord = "";
 
-    int letters[26];
+    int letters[26];// массив для англ 
 
     for (int i = 0; i < 26; i++) {
         letters[i] = 0;
@@ -434,40 +434,40 @@ void textAnalyzer() {
 
     string palindromeText = "";
 
-    for (int i = 0; i < text.length(); i++) {
-        char symbol = text[i];
+    for (int i = 0; i < text.length(); i++) { // прохожу по каждому символу текста
+        char symbol = text[i]; //беру текущий символ 
 
         if (symbol != ' ') {
             symbolsWithoutSpaces++;
         }
 
-        if (symbol == '.' || symbol == '!' || symbol == '?') {
+        if (symbol == '.' || symbol == '!' || symbol == '?') { //завершающие символы
             sentences++;
         }
 
-        if (isalpha(symbol)) {
+        if (isalpha(symbol)) { //если символ буква
             char smallSymbol = tolower(symbol);
 
-            if (smallSymbol >= 'a' && smallSymbol <= 'z') {
-                letters[smallSymbol - 'a']++;
+            if (smallSymbol >= 'a' && smallSymbol <= 'z') { //проверяю английская ли буква
+                letters[smallSymbol - 'a']++; //увеличиваю счетчик этой буквы
             }
         }
 
-        if (isalnum(symbol)) {
-            palindromeText += tolower(symbol);
+        if (isalnum(symbol)) { //если символ буква или цифра 
+            palindromeText += tolower(symbol); //передаю ее в строку для проверки палиндрома
         }
 
-        if (isalnum(symbol)) {
+        if (isalnum(symbol)) { //если символ часть слова
             currentWord += symbol;
         } else {
-            if (currentWord != "") {
+            if (currentWord != "") { //если текущее слово не пустое 
                 words++;
 
-                if (longestWord == "" || currentWord.length() > longestWord.length()) {
+                if (longestWord == "" || currentWord.length() > longestWord.length()) { //проверяю как самое длинное слово
                     longestWord = currentWord;
                 }
 
-                if (shortestWord == "" || currentWord.length() < shortestWord.length()) {
+                if (shortestWord == "" || currentWord.length() < shortestWord.length()) { //проверяю как самое короткое 
                     shortestWord = currentWord;
                 }
 
@@ -476,7 +476,7 @@ void textAnalyzer() {
         }
     }
 
-    if (currentWord != "") {
+    if (currentWord != "") { //если после цикла осталось последнее слово то еще раз перепроверю 
         words++;
 
         if (longestWord == "" || currentWord.length() > longestWord.length()) {
@@ -488,8 +488,8 @@ void textAnalyzer() {
         }
     }
 
-    string reversedText = palindromeText;
-    reverse(reversedText.begin(), reversedText.end());
+    string reversedText = palindromeText; //копирую строку для палиндрома
+    reverse(reversedText.begin(), reversedText.end()); //просто переворачиваю
 
     cout << "\nСтатистика текста:\n";
     cout << "Символов с пробелами: " << symbolsWithSpaces << "\n";
@@ -507,12 +507,12 @@ void textAnalyzer() {
     cout << "\nЧастота букв английского алфавита:\n";
 
     for (int i = 0; i < 26; i++) {
-        if (letters[i] > 0) {
-            cout << char('a' + i) << ": " << letters[i] << "\n";
+        if (letters[i] > 0) { //если буква встречалась 
+            cout << char('a' + i) << ": " << letters[i] << "\n"; //вывожу букву и количество 
         }
     }
 
-    if (palindromeText != "" && palindromeText == reversedText) {
+    if (palindromeText != "" && palindromeText == reversedText) { //сравниваю с палиндромом
         cout << "\nТекст является палиндромом.\n";
     } else {
         cout << "\nТекст не является палиндромом.\n";
@@ -524,16 +524,16 @@ void textAnalyzer() {
 void simpleTimer(int seconds) {
     int startSeconds = seconds;
 
-    bool showed50 = false;
+    bool showed50 = false; //накидал флагов на проценты
     bool showed25 = false;
     bool showed10 = false;
 
     cout << "\nТаймер запущен.\n";
 
-    while (seconds > 0) {
+    while (seconds > 0) { //пока время не закончилось 
         cout << "Осталось секунд: " << seconds << "\n";
 
-        int percent = seconds * 100 / startSeconds;
+        int percent = seconds * 100 / startSeconds; //считаю проценты оставшегося времени
 
         if (percent <= 50 && !showed50) {
             cout << "Уведомление: осталось 50% времени.\n";
@@ -550,7 +550,7 @@ void simpleTimer(int seconds) {
             showed10 = true;
         }
 
-        this_thread::sleep_for(chrono::seconds(1));
+        this_thread::sleep_for(chrono::seconds(1)); //делаю паузу на одну секунуду
 
         seconds--;
     }
@@ -574,7 +574,7 @@ void timerTask() {
         int seconds = readInt("Введите длину одного интервала от 10 до 3600 секунд: ", 10, 3600);
         int count = readInt("Введите количество интервалов от 2 до 10: ", 2, 10);
 
-        for (int i = 1; i <= count; i++) {
+        for (int i = 1; i <= count; i++) { //цикл по всем интервалам 
             cout << "\nИнтервал " << i << " из " << count << "\n";
             simpleTimer(seconds);
         }
@@ -595,7 +595,7 @@ void showMenu() {
 }
 
 int main() {
-    srand(time(0));
+    srand(time(0)); //настраиваю рандомайзер что бы всегда выдавал случайные значения при каждом запуске
 
     bool isRunning = true;
 
