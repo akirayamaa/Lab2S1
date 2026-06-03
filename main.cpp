@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cctype> //для проверки типов отдельных символов (условно говоря для классификации чаров (к примеру isAlfa))
 #include <chrono> //для работы с таймером (цифровая штука, ctime старая либа)
-#include <thread> //использую для таймера, но ваще говоря библиотека для работы с потоками (когда нужно одной проге запуститься на нескольких цпу)
+#include <thread> //использую для таймера
 
 using namespace std;
 
@@ -29,10 +29,10 @@ int readInt(string text, int minValue, int maxValue) {
     }
 }
 
-double readDouble(string text, double minValue, double maxValue) { //дабл это для дробных чисел 
+double readDouble(string text, double minValue, double maxValue) { 
     double number;
 
-    while (true) { //бесконечный цикл если что 
+    while (true) {
         cout << text;
         cin >> number;
 
@@ -49,7 +49,7 @@ double readDouble(string text, double minValue, double maxValue) { //дабл э
     }
 }
 
-char readAnswer(string text) { //чар означает только один символ ровно 
+char readAnswer(string text) { 
     char answer;
 
     while (true) {
